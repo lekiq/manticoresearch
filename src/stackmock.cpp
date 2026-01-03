@@ -140,6 +140,9 @@ public:
 		{
 			sphWarning ("Something wrong measuring stack. After %d tries, %d depth", i, uDepth );
 			sphWarning ("log: %s", sLog.cstr());
+			constexpr int kFallbackFrame = 1024;
+			sphWarning ( "Fallbacking to conservative frame size %d to avoid crash.", kFallbackFrame );
+			return { (int)uStartingStack, kFallbackFrame };
 		}
 
 		auto iStack = dHistogram.First().first;
